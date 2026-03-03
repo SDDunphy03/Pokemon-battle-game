@@ -1,0 +1,233 @@
+body {
+  font-family: "Fredoka", Arial, sans-serif;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  color: #fff;
+  background-color: #333;
+}
+
+#battleArenaContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-image: url('../images/battle_background.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hud {
+  position: absolute;
+  top: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 40px;
+  box-sizing: border-box;
+  z-index: 10;
+}
+
+#playerHUD, #opponentHUD {
+  width: 40%;
+  max-width: 300px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid #fff;
+}
+
+#playerNameContainer, #opponentNameContainer {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.hp-bar-container {
+  width: 100%;
+  height: 25px;
+  background-color: #555;
+  border: 2px solid #333;
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hp-bar-fill {
+  height: 100%;
+  width: 100%;
+  background-color: #4CAF50;
+  transition: width 0.5s ease-out;
+}
+
+#opponentHUD .hp-bar-fill {
+  background-color: #F44336;
+}
+
+.hp-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.9em;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 1px 1px 1px #000;
+}
+
+.battle-sprite {
+  position: absolute;
+  bottom: 15%;
+  width: 300px;
+  height: 300px;
+  object-fit: contain;
+  transition: transform 0.3s ease-in-out;
+}
+
+#playerImage {
+  left: 15%;
+  transform: scaleX(-1);
+}
+
+#opponentImage {
+  right: 15%;
+}
+
+#controls {
+  padding: 15px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 10px;
+  margin-bottom: 1%;
+  z-index: 10;
+}
+
+#attackBtn, #specialAttackBtn {
+  font-size: 1.1rem;
+  padding: .7rem 1.5rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 20px;
+  background: var(--white, #fff);
+  color: #000;
+  box-shadow: 0 4px 10px var(--shadow, rgba(0,0,0,0.2));
+  transition: transform .2s;
+}
+
+#attackBtn:hover {
+  transform: translateY(-2px);
+}
+
+#attackBtn:disabled, #specialAttackBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#specialAttackBtn {
+  font-size: 1.1rem;
+  padding: .7rem 1.5rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 20px;
+  background: var(--blue, #3b4cca);
+  color: var(--white, #fff);
+  box-shadow: 0 4px 10px var(--shadow, rgba(0,0,0,0.2));
+  transition: transform .2s, background-color .2s;
+  margin-left: 10px;
+}
+
+#specialAttackBtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background-color: #2a5cbB;
+}
+
+#playAgainBtn {
+  font-size: 1.1rem;
+  padding: .7rem 1.5rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 20px;
+  background: var(--yellow, #ffcb05);
+  color: #333;
+  box-shadow: 0 4px 10px var(--shadow, rgba(0,0,0,0.2));
+  transition: transform .2s;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#playAgainBtn:hover {
+  transform: translateY(-2px);
+}
+
+
+.battle-log {
+  margin-top: 20px;
+  padding: 10px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 5px;
+  height: 100px;
+  width: 80%;
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+
+.player-attack-animation {
+  transform: translateX(30px) scale(1.1);
+}
+
+.opponent-attack-animation {
+  transform: scaleX(-1) translateX(-30px) scale(1.1);
+}
+
+.damage-animation {
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+}
+
+.fire-special-animation-attacker {
+  animation: fire-pulse 0.8s ease-in-out;
+}
+
+@keyframes fire-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 100, 0, 0.7); transform: scale(1); }
+  50% { box-shadow: 0 0 20px 10px rgba(255, 100, 0, 0.3); transform: scale(1.1); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 100, 0, 0); transform: scale(1); }
+}
+
+.water-special-animation-attacker {
+  animation: water-wave 0.8s ease-in-out;
+}
+
+@keyframes water-wave {
+  0%, 100% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-10px) scale(1.05) rotate(-2deg); }
+  50% { transform: translateY(5px) scale(1) rotate(2deg); }
+  75% { transform: translateY(-5px) scale(1.02) rotate(-1deg); }
+}
+
+.walk-duration {
+  transition-duration: 0.5s;
+}
+
+@media (max-width: 600px) {
+  .pokemon-display {
+    width: 80%;
+    margin-bottom: 10px;
+  }
+  #arena {
+    justify-content: center;
+  }
+  .player-side, .opponent-side {
+    align-self: center;
+  }
+}

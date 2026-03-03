@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="css/battle-styles.css">
+</head>
+<body>
+  <div id="battleArenaContainer">
+    <div class="hud">
+      <div id="playerHUD">
+        <div id="playerNameContainer">
+          <span id="playerName">Player</span>
+        </div>
+        <div id="playerHPBarContainer" class="hp-bar-container">
+          <div id="playerHPBarFill" class="hp-bar-fill"></div>
+          <span id="playerHPText" class="hp-text">100/100</span>
+        </div>
+      </div>
+      <div id="opponentHUD">
+         <div id="opponentNameContainer">
+          <span id="opponentName">Opponent</span>
+        </div>
+        <div id="opponentHPBarContainer" class="hp-bar-container">
+          <div id="opponentHPBarFill" class="hp-bar-fill"></div>
+          <span id="opponentHPText" class="hp-text">100/100</span>
+        </div>
+      </div>
+    </div>
+
+    <img id="playerImage" class="battle-sprite" src="" alt="Player Pokémon">
+    <img id="opponentImage" class="battle-sprite" src="" alt="Opponent Pokémon">
+
+    <div id="controls">
+      <button id="attackBtn">Attack</button>
+      <button id="specialAttackBtn">Special Attack</button>
+      <button id="playAgainBtn" style="display:none; margin-top: 10px;">Play Again?</button>
+    </div>
+    <div id="battleLog" class="battle-log"></div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
